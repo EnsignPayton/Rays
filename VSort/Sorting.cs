@@ -6,22 +6,20 @@ public static class Sorting
 {
     public static IEnumerable<SortStep> Delay<T>(T[] a) where T : INumber<T>
     {
-        for (int x = 0; x < 4096; x++)
+        for (int x = 0; x < 1024; x++)
             yield return SortStep.None;
     }
-    
+
     public static IEnumerable<SortStep> Randomize<T>(T[] a) where T : INumber<T>
     {
         for (int i = 0; i < a.Length; i++)
         {
             var j = Random.Shared.Next(a.Length);
-            
-            for (int x = 0; x < 16; x++)
-                yield return SortStep.Swap(i, j);
+            yield return SortStep.Swap(i, j);
             (a[i], a[j]) = (a[j], a[i]);
         }
     }
-    
+
     public static IEnumerable<SortStep> Bubble<T>(T[] a) where T : INumber<T>
     {
         int n = a.Length;
@@ -109,7 +107,7 @@ public static class Sorting
 
         yield return SortStep.Swap(i, end);
         (a[i], a[end]) = (a[end], a[i]);
-        
+
         foreach (var step in QuickInner(a, start, i - 1))
             yield return step;
         foreach (var step in QuickInner(a, i + 1, end))
@@ -138,7 +136,7 @@ public static class Sorting
             {
                 var child = 2 * root + 1;
                 if (child >= end) break;
-                
+
                 if (child + 1 < end)
                 {
                     yield return SortStep.Comp(child, child + 1);

@@ -6,6 +6,7 @@ Raylib.InitWindow(
     Constants.WindowWidth,
     Constants.WindowHeight,
     Assembly.GetEntryAssembly()?.GetName().Name ?? string.Empty);
+Raylib.SetTargetFPS(240);
 
 bool wasKeyPressed = false;
 bool shouldUpdate = true;
@@ -17,7 +18,7 @@ while (!Raylib.WindowShouldClose())
     {
         context.Update();
     }
-    
+
     Raylib.BeginDrawing();
     Raylib.ClearBackground(Color.Black);
     context.Draw();
