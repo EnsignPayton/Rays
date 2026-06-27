@@ -1,5 +1,5 @@
 root = true
 
-[*.csproj]
+[*.{csproj,slnx,props}]
 indent_size = 2
 
