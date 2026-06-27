@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Clicky/Clicky.csproj" />
+  <Project Path="TSP/TSP.csproj" />
+  <Project Path="VSort/VSort.csproj" />
+</Solution>
